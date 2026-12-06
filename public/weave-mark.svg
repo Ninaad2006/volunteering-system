@@ -1,0 +1,17 @@
+<svg width="256" height="128" viewBox="0 0 56 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M5 23L28 6L51 23"
+    stroke="#52705A"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M5 23L28 16.5L51 23"
+    stroke="#52705A"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="28" cy="6" r="3" fill="#52705A" />
+</svg>

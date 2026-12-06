@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import WhatsAppButton from '../../components/WhatsAppButton';
 import NotificationHubModal from '../../components/NotificationHubModal';
+import BellToggle from '../../components/ui/BellToggle';
 import {
   Building2,
   Plus,
@@ -15,12 +17,23 @@ import {
   BellRing,
   ArrowUpCircle,
   Zap,
-  ChevronDown
+  ChevronDown,
+  ChevronRight
 } from 'lucide-react';
 
 export default function CoordinatorDashboard() {
   const { profile } = useAuth();
   const { toast } = useToast();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Derive active coordinator subpage from URL pathname
+  let activeSubpage = 'dashboard';
+  if (location.pathname === '/coordinator/opportunities') {
+    activeSubpage = 'opportunities';
+  } else if (location.pathname === '/coordinator/attendance') {
+    activeSubpage = 'attendance';
+  }
   const {
     homes,
     opportunities,
@@ -139,14 +152,19 @@ export default function CoordinatorDashboard() {
           )}
 
           {/* Open Notification & Reminder Hub */}
-          <button
-            onClick={() => setShowNotificationHub(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-bold transition border border-stone-200"
-            title="Open Notification Dispatch Hub for Resend and WhatsApp Cloud API"
-          >
-            <BellRing className="w-3.5 h-3.5 text-warmth-600" />
-            Notification Hub
-          </button>
+          <BellToggle
+            offLabel="Batch Alerts"
+            onLabel="Hub Open"
+            size="sm"
+            radius={12}
+            color="#292929"
+            background="#f5f5f4"
+            onColor="#ffffff"
+            onBackground="#292929"
+            badge={false}
+            pressed={showNotificationHub}
+            onChange={(next) => setShowNotificationHub(next)}
+          />
 
           <button
             onClick={() => setShowCreateModal(true)}
@@ -158,10 +176,161 @@ export default function CoordinatorDashboard() {
         </div>
       </div>
 
-      {/* Managed Activities & Volunteer Management */}
+      {/* SUBPAGE 0: RESIDENCE DASHBOARD OVERVIEW */}
+      {activeSubpage === 'dashboard' && (
+        <div className="space-y-6">
+          {/* Summary Stats */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-5 bg-white rounded-3xl border border-stone-200 shadow-sm space-y-1">
+              <span className="text-xs font-semibold text-stone-500">Activities Posted</span>
+              <div className="text-2xl font-black text-stone-900">{myOpportunities.length}</div>
+              <p className="text-[11px] text-stone-500">At {activeHome?.name}</p>
+            </div>
+            <div className="p-5 bg-white rounded-3xl border border-stone-200 shadow-sm space-y-1">
+              <span className="text-xs font-semibold text-stone-500">Confirmed Volunteers</span>
+              <div className="text-2xl font-black text-emerald-700">
+                {bookings.filter(b => myOpportunities.some(o => o.id === b.opportunity_id) && b.status === 'confirmed').length}
+              </div>
+              <p className="text-[11px] text-stone-500">Across upcoming sessions</p>
+            </div>
+            <div className="p-5 bg-white rounded-3xl border border-stone-200 shadow-sm space-y-1">
+              <span className="text-xs font-semibold text-stone-500">Waitlist Queue</span>
+              <div className="text-2xl font-black text-amber-700">
+                {bookings.filter(b => myOpportunities.some(o => o.id === b.opportunity_id) && b.status === 'waitlisted').length}
+              </div>
+              <p className="text-[11px] text-stone-500">Auto-promoted on cancellation</p>
+            </div>
+            <div className="p-5 bg-white rounded-3xl border border-stone-200 shadow-sm space-y-1">
+              <span className="text-xs font-semibold text-stone-500">Residence Capacity</span>
+              <div className="text-2xl font-black text-warmth-800">{activeHome?.capacity || 0} Seniors</div>
+              <p className="text-[11px] text-stone-500">PIN: {activeHome?.pincode}</p>
+            </div>
+          </div>
+
+          {/* Quick Subpage Navigation Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <button
+              type="button"
+              onClick={() => navigate('/coordinator/opportunities')}
+              className="text-left p-6 bg-white rounded-3xl border border-stone-200 hover:border-warmth-400 shadow-sm transition space-y-3 group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="p-2.5 rounded-2xl bg-warmth-100 text-warmth-800">
+                  <Calendar className="w-5 h-5" />
+                </span>
+                <ChevronRight className="w-5 h-5 text-stone-400 group-hover:translate-x-1 transition-transform" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-stone-900">Manage Activities</h3>
+                <p className="text-xs text-stone-500 mt-1">
+                  Create new volunteer sessions, adjust slot capacities (+1 Slot), and review schedules.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/coordinator/attendance')}
+              className="text-left p-6 bg-white rounded-3xl border border-stone-200 hover:border-warmth-400 shadow-sm transition space-y-3 group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="p-2.5 rounded-2xl bg-emerald-100 text-emerald-800">
+                  <Users className="w-5 h-5" />
+                </span>
+                <ChevronRight className="w-5 h-5 text-stone-400 group-hover:translate-x-1 transition-transform" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-stone-900">Attendance &amp; Rosters</h3>
+                <p className="text-xs text-stone-500 mt-1">
+                  Check in confirmed volunteers, send WhatsApp reminders, and promote waitlisted applicants.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SUBPAGE 1: MANAGE ACTIVITIES */}
+      {activeSubpage === 'opportunities' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-stone-900">Manage Activities</h2>
+            <span className="text-xs text-stone-500">{myOpportunities.length} Activities at {activeHome?.name}</span>
+          </div>
+
+          {myOpportunities.length === 0 ? (
+            <div className="text-center py-12 bg-white rounded-3xl border border-stone-200 p-6">
+              <p className="text-sm text-stone-500">No activities posted yet for this residence.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {myOpportunities.map((opp) => {
+                const oppBookings = bookings.filter((b) => b.opportunity_id === opp.id && b.status !== 'cancelled');
+                const waitlistedBookings = oppBookings.filter((b) => b.status === 'waitlisted');
+
+                return (
+                  <div key={opp.id} className="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-warmth-100 text-warmth-800">
+                          {opp.type}
+                        </span>
+                        <span className="text-xs font-semibold text-stone-600 flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-warmth-600" /> {opp.event_date}
+                        </span>
+                        <span className="text-xs font-semibold text-stone-600 flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-warmth-600" /> {opp.start_time} - {opp.end_time}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-stone-900">{opp.title}</h3>
+                      <p className="text-xs text-stone-600 leading-relaxed">{opp.description}</p>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {opp.required_skills?.map(s => (
+                          <span key={s} className="text-[11px] px-2 py-0.5 rounded-lg bg-stone-100 text-stone-700 font-medium">{s}</span>
+                        ))}
+                        {opp.required_languages?.map(l => (
+                          <span key={l} className="text-[11px] px-2 py-0.5 rounded-lg bg-warmth-50 text-warmth-800 font-medium">{l}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-sm font-bold text-stone-800">
+                          {opp.slots_filled} / {opp.slots_total} Slots Confirmed
+                        </div>
+                        <div className="text-[11px] font-semibold text-amber-700">
+                          {waitlistedBookings.length > 0 ? `${waitlistedBookings.length} waiting in line` : 'No waitlist'}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleAddSlot(opp.id)}
+                          className="px-3 py-1.5 text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 border border-stone-200 rounded-xl transition flex items-center gap-1"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> +1 Slot
+                        </button>
+                        <button
+                          onClick={() => navigate('/coordinator/attendance')}
+                          className="px-3 py-1.5 text-xs font-bold text-white bg-warmth-600 hover:bg-warmth-700 rounded-xl transition"
+                        >
+                          View Roster
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SUBPAGE 2: ATTENDANCE & ROSTERS */}
+      {activeSubpage === 'attendance' && (
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-stone-900">Activities & Volunteer Rosters</h2>
+          <h2 className="text-lg font-bold text-stone-900">Attendance &amp; Volunteer Rosters</h2>
           <span className="text-xs text-stone-500">{myOpportunities.length} Activities at {activeHome?.name}</span>
         </div>
 
@@ -349,6 +518,7 @@ export default function CoordinatorDashboard() {
           })
         )}
       </div>
+      )}
 
       {/* Modal: Notification Hub */}
       {showNotificationHub && (

@@ -157,7 +157,7 @@ export default function AdminDashboard() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `SnehSeva_Activity_Report_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `WeaveCare_Activity_Report_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -196,84 +196,20 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Subpage Navigation Tabs & Export Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-3">
-        <div className="flex items-center gap-2 overflow-x-auto">
-          {/* Command Center Main Subpage */}
-          <button
-            onClick={() => navigateToTab('command-center')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'command-center'
-                ? 'bg-warmth-600 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            Command Center Overview
-          </button>
-
-          {/* Approvals Queue Subpage */}
-          <button
-            onClick={() => navigateToTab('verifications')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'verifications'
-                ? 'bg-warmth-600 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-            }`}
-          >
-            <UserCheck className="w-3.5 h-3.5" />
-            Approvals Queue
-            {(pendingHomes.length > 0 || pendingVolunteers.length > 0) && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-stone-900 text-[10px] font-black">
-                {pendingHomes.length + pendingVolunteers.length}
-              </span>
-            )}
-          </button>
-
-          {/* Platform Analytics Subpage */}
-          <button
-            onClick={() => navigateToTab('analytics')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'analytics'
-                ? 'bg-warmth-600 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            Platform Analytics
-          </button>
-
-          {/* Reflections Subpage */}
-          <button
-            onClick={() => navigateToTab('feedback')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'feedback'
-                ? 'bg-warmth-600 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-            }`}
-          >
-            <MessageSquareHeart className="w-3.5 h-3.5" />
-            Volunteer Reflections ({testimonials.length})
-          </button>
-
-          {/* Leaderboard Subpage */}
-          <button
-            onClick={() => navigateToTab('leaderboard')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'leaderboard'
-                ? 'bg-warmth-600 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-            }`}
-          >
-            <Award className="w-3.5 h-3.5" />
-            Volunteer Honor Roll
-          </button>
+      {/* Active Section Header & Export Action (Navigation lives in Top Navbar) */}
+      <div className="flex items-center justify-between gap-4 border-b border-stone-200 pb-3">
+        <div className="flex items-center gap-2 text-sm font-bold text-[#292929]">
+          {activeTab === 'command-center' && 'Command Center Overview'}
+          {activeTab === 'verifications' && `Approvals Queue (${pendingHomes.length + pendingVolunteers.length} pending)`}
+          {activeTab === 'analytics' && 'Platform Analytics'}
+          {activeTab === 'feedback' && `Volunteer Reflections (${testimonials.length})`}
+          {activeTab === 'leaderboard' && 'Volunteer Honor Roll'}
         </div>
 
         {/* Export CSV Button */}
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-xl transition border border-stone-200 self-start sm:self-auto"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-stone-100 text-stone-700 text-xs font-bold rounded-xl transition border border-stone-200 shadow-xs"
         >
           <Download className="w-3.5 h-3.5 text-stone-500" />
           Export Report (CSV)
@@ -413,7 +349,7 @@ export default function AdminDashboard() {
                   Bengaluru Eldercare Residences Map & Coverage
                 </h3>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Care homes actively participating in the SnehSeva volunteer network across Bengaluru zones.
+                  Care homes actively participating in the Weave Care volunteer network across Bengaluru zones.
                 </p>
               </div>
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">

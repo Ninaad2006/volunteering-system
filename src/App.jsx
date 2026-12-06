@@ -5,6 +5,8 @@ import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
+import LoadingScreen from './components/LoadingScreen';
+import ShapeGrid from './components/ui/ShapeGrid';
 
 // Volunteer Views
 import VolunteerDashboard from './pages/volunteer/VolunteerDashboard';
@@ -36,7 +38,24 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <DataProvider>
-            <div className="min-h-screen bg-[#FAF9F7] flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
+            <div className="min-h-screen bg-cream text-ocean relative flex flex-col font-sans">
+            <LoadingScreen durationMs={4000} />
+            <div className="fixed inset-0 z-0 pointer-events-none">
+              <ShapeGrid
+                shape="square"
+                direction="diagonal"
+                lineColor="#C4BCB0"
+                hoverColor="#52705A"
+                hoverFillColor="#52705A"
+                fillOpacity={0.12}
+                cellSize={44}
+                speed={0.35}
+                glow={0}
+                fade={0.85}
+                opacity={0.55}
+              />
+            </div>
+            <div className="relative z-10 flex flex-col min-h-screen">
             <Navbar />
             <main className="flex-1">
               <Routes>
@@ -146,6 +165,7 @@ export default function App() {
               </Routes>
             </main>
             </div>
+          </div>
           </DataProvider>
         </AuthProvider>
       </ToastProvider>

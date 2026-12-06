@@ -112,7 +112,7 @@ export default function Register() {
           navigate('/login');
         } else if (role === 'volunteer') {
           toast.success(
-            'Welcome to SnehSeva! Your volunteer profile is created and awaiting Admin approval.',
+            'Welcome to Weave Care! Your volunteer profile is created and awaiting Admin approval.',
             5000
           );
           navigate('/opportunities');

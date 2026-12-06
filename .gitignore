@@ -21,3 +21,5 @@ npm-debug.log*
 # Local agent/IDE metadata
 .agents/
 mcp_config.json
+__pycache__/
+*.pyc

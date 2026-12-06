@@ -7,6 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        cream: '#EEE8DF',
+        beige: '#C4BCB0',
+        ocean: '#2C365A',
+        weave: '#52705A',
+        'ink-light': '#FAF7F2',
+        // Legacy tokens retained temporarily for untouched pages until full-site pass
         warmth: {
           50: '#fffaf5',
           100: '#fef3e7',
@@ -26,6 +32,14 @@ export default {
           600: '#354f52',
           700: '#2f3e46',
         }
+      },
+      fontFamily: {
+        serif: ['"Overlock"', 'Georgia', 'serif'],
+        sans: ['"Overlock"', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        btn: '12px',
+        card: '18px',
       }
     },
   },

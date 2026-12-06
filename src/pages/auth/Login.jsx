@@ -4,6 +4,9 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import FormInput from '../../components/ui/FormInput';
 import Button from '../../components/ui/Button';
+import WeaveLogo from '../../components/WeaveLogo';
+import Card from '../../components/ui/Card';
+import Label from '../../components/ui/Label';
 import {
   Heart,
   ArrowRight,
@@ -83,8 +86,34 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 py-10">
-      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="min-h-[calc(100vh-110px)] flex flex-col justify-between">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-10">
+        <div className="max-w-4xl w-full space-y-8">
+          {/* About Weave Care Introduction */}
+          <Card padding="lg" className="bg-ink-light border-beige">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="flex items-center gap-3">
+                  <WeaveLogo size={28} className="text-weave shrink-0" />
+                  <Label>Weave Care · Care, working together.</Label>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ocean leading-snug">
+                  Coordinating meaningful companionship for Bengaluru&apos;s elders.
+                </h2>
+                <p className="text-sm leading-relaxed text-ocean/80">
+                  Weave Care connects verified volunteers with old-age residences across Bengaluru—matching language fluency, skills, and weekly availability with real-time slot booking, automated waitlists, and attendance verification.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0 text-xs text-ocean/80 border-t md:border-t-0 md:border-l border-beige pt-4 md:pt-0 md:pl-6">
+                <span className="font-semibold text-ocean">3 Dedicated Portals</span>
+                <span>• Volunteer Matching &amp; Booking</span>
+                <span>• Coordinator Rosters &amp; Alerts</span>
+                <span>• Admin Safety Verification</span>
+              </div>
+            </div>
+          </Card>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Login Card — Figma Design System LogIn (248:8765) */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-stone-200/80 shadow-[0_4px_24px_rgba(41,41,41,0.08)] p-7 sm:p-10 space-y-7">
           {/* Header */}
@@ -98,7 +127,7 @@ export default function Login() {
                   {forgotMode ? 'Reset Password' : 'Sign In'}
                 </h1>
                 <p className="text-xs text-[#909090] mt-1">
-                  SnehSeva BLR • Eldercare Volunteer Network
+                  Weave Care • Eldercare Volunteer Network
                 </p>
               </div>
             </div>
@@ -202,7 +231,7 @@ export default function Login() {
           )}
 
           <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
-            <span className="text-[#909090]">New to SnehSeva?</span>
+            <span className="text-[#909090]">New to Weave Care?</span>
             <Link to="/register" className="font-bold text-warmth-700 hover:text-warmth-800 hover:underline">
               Create an account →
             </Link>
@@ -293,7 +322,37 @@ export default function Login() {
             </button>
           </div>
         </div>
+          </div>
+        </div>
       </div>
+
+      {/* Professional Footer */}
+      <footer className="border-t border-beige bg-cream/90 mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <WeaveLogo size={26} className="text-weave shrink-0" />
+              <div>
+                <div className="text-base font-bold text-ocean leading-none">Weave Care</div>
+                <div className="text-xs text-ocean/75 mt-1">
+                  Care, working together. · Bengaluru Eldercare Volunteer Network
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 text-xs text-ocean/80">
+              <Link to="/login" className="hover:text-ocean hover:underline transition-colors duration-150">
+                Sign In
+              </Link>
+              <Link to="/register" className="hover:text-ocean hover:underline transition-colors duration-150">
+                Volunteer &amp; Home Registration
+              </Link>
+              <span>Bengaluru, Karnataka</span>
+              <span className="text-ocean/70">© {new Date().getFullYear()} Weave Care. All rights reserved.</span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

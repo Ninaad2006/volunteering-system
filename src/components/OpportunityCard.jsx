@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Calendar, Clock, MapPin, Users, Sparkles, Check, AlertCircle, BookmarkPlus, Info, ArrowUpRight } from 'lucide-react';
 import { calculateMatchScore, getMatchBadgeColor } from '../api/matching';
 import MatchExplainerModal from './MatchExplainerModal';
+import BellToggle from './ui/BellToggle';
 
 export default function OpportunityCard({
   opportunity,
@@ -169,15 +170,11 @@ export default function OpportunityCard({
             <AlertCircle className="w-3.5 h-3.5 text-amber-500" />
             Profile Pending Admin Approval
           </div>
-        ) : isBooked ? (
+        ) : isBooked && !isWaitlisted ? (
           <div className="flex items-center gap-2">
-            <span className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border flex items-center justify-center gap-1.5 ${
-              isWaitlisted 
-                ? 'bg-amber-50 text-amber-900 border-amber-300 shadow-xs' 
-                : 'bg-emerald-50 text-emerald-900 border-emerald-300 shadow-xs'
-            }`}>
+            <span className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-900 border-emerald-300 shadow-xs">
               <Check className="w-3.5 h-3.5" />
-              {isWaitlisted ? `Waitlisted (Position #${waitlistPosition || 1})` : 'Booking Confirmed'}
+              Booking Confirmed
             </span>
             <button
               onClick={handleAction}
@@ -188,27 +185,32 @@ export default function OpportunityCard({
               Cancel
             </button>
           </div>
+        ) : (isFull || isWaitlisted) ? (
+          <div className="flex items-center justify-between gap-2">
+            <BellToggle
+              offLabel={`Notify & Join Waitlist (#${waitlistCount + 1})`}
+              onLabel={`Waitlisted (#${waitlistPosition || 1})`}
+              size="sm"
+              radius={12}
+              color="#ffffff"
+              background="#d97706"
+              onColor="#78350f"
+              onBackground="#fef3c7"
+              badge={false}
+              pressed={Boolean(isWaitlisted)}
+              disabled={loading}
+              onChange={() => handleAction()}
+              className="w-full"
+            />
+          </div>
         ) : (
           <button
             onClick={handleAction}
             disabled={loading}
-            className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 ${
-              isFull
-                ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20 active:scale-[0.99]'
-                : 'bg-warmth-600 hover:bg-warmth-700 text-white shadow-warmth-600/20 active:scale-[0.99]'
-            }`}
+            className="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 bg-warmth-600 hover:bg-warmth-700 text-white shadow-warmth-600/20 active:scale-[0.99]"
           >
-            {isFull ? (
-              <>
-                <BookmarkPlus className="w-3.5 h-3.5" />
-                Join Waitlist (Queue #{waitlistCount + 1})
-              </>
-            ) : (
-              <>
-                <Check className="w-3.5 h-3.5" />
-                Confirm Volunteer Slot
-              </>
-            )}
+            <Check className="w-3.5 h-3.5" />
+            Confirm Volunteer Slot
           </button>
         )}
       </div>

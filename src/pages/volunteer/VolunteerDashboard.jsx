@@ -3,6 +3,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import OpportunityCard from '../../components/OpportunityCard';
+import Card from '../../components/ui/Card';
+import Label from '../../components/ui/Label';
 import { calculateMatchScore } from '../../api/matching';
 import { Search, Filter, Sparkles, Award, Clock, Heart, CheckCircle2, Zap, ArrowRight, Bell } from 'lucide-react';
 
@@ -132,39 +134,38 @@ export default function VolunteerDashboard() {
         </div>
       )}
 
-      {/* Welcome Banner & Stats */}
-      <div className="bg-gradient-to-r from-warmth-600 to-warmth-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-warmth-100 text-xs font-semibold backdrop-blur mb-3">
-            <Heart className="w-3.5 h-3.5 fill-current text-warmth-200" />
-            Volunteer Portal & Smart Booking
+      {/* Welcome Hero & Stats */}
+      <Card padding="lg" className="bg-ink-light border-beige">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-7 space-y-3">
+            <Label className="flex items-center gap-2">
+              <Heart className="w-3.5 h-3.5 text-ocean" strokeWidth={1.5} />
+              Volunteer Portal &amp; Smart Booking
+            </Label>
+            <h1 className="font-serif text-4xl sm:text-5xl tracking-tight text-ocean leading-none">
+              Namaskara, <em className="italic">{profile?.full_name || 'Volunteer'}</em>.
+            </h1>
+            <p className="text-base leading-relaxed text-ocean/85 max-w-xl">
+              Explore opportunities matched to your languages, skills, and weekly availability across Bengaluru&apos;s old-age residences.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-            Namaskara, {profile?.full_name || 'Volunteer'}!
-          </h1>
-          <p className="text-warmth-100 text-sm leading-relaxed mb-6">
-            Explore opportunities matched to your languages, skills, and weekly availability across Bengaluru's old-age residences.
-          </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-white/20">
+          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-beige lg:pl-8">
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold">{volunteerDetails?.total_hours || 0} hrs</div>
-              <div className="text-xs text-warmth-200">Total Hours Dedicated</div>
+              <div className="font-serif text-3xl text-ocean tracking-tight">{volunteerDetails?.total_hours || 0} hrs</div>
+              <Label className="mt-1">Hours Dedicated</Label>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold">{volunteerDetails?.reliability_score || 100}%</div>
-              <div className="text-xs text-warmth-200">Reliability Score</div>
+              <div className="font-serif text-3xl text-ocean tracking-tight">{volunteerDetails?.reliability_score || 100}%</div>
+              <Label className="mt-1">Reliability</Label>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <div className="text-2xl sm:text-3xl font-extrabold">{myBookings.filter(b => b.status === 'confirmed').length}</div>
-              <div className="text-xs text-warmth-200">Upcoming Confirmed</div>
+              <div className="font-serif text-3xl text-ocean tracking-tight">{myBookings.filter(b => b.status === 'confirmed').length}</div>
+              <Label className="mt-1">Confirmed</Label>
             </div>
           </div>
         </div>
-
-        {/* Decorative background glow */}
-        <div className="absolute -right-10 -bottom-10 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-      </div>
+      </Card>
 
       {/* Interactive Phase 3 Demo Tool: Smart Waitlist Simulation */}
       <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
